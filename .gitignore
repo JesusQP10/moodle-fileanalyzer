@@ -1,0 +1,21 @@
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+.vscode/
+
+# Logs / temp
+*.log
+*.tmp
+.tmp_*
+
+# (Opcional) artefactos generados
+DOCUMENTACION.pdf
+.tmp_documentacion.html
+
+# Node / build (por si se añade en el futuro)
+node_modules/
+dist/
+build/
+

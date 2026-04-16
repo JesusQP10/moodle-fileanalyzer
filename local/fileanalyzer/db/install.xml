@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/fileanalyzer/db" VERSION="2026041300" COMMENT="File Analyzer tables"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd">
+  <TABLES>
+    <TABLE NAME="local_fileanalyzer_scans" COMMENT="Records of file scan results">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="contenthash" TYPE="char" LENGTH="40" NOTNULL="true" COMMENT="SHA1 hash of file content from files table"/>
+        <FIELD NAME="filename" TYPE="char" LENGTH="255" NOTNULL="true"/>
+        <FIELD NAME="filepath" TYPE="char" LENGTH="512" NOTNULL="false"/>
+        <FIELD NAME="filesize" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="mimetype" TYPE="char" LENGTH="128" NOTNULL="false"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" COMMENT="User who uploaded the file"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="false" COMMENT="Course context if applicable"/>
+        <FIELD NAME="status" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="pending" COMMENT="pending, clean, suspicious, malware, error"/>
+        <FIELD NAME="threatlevel" TYPE="int" LENGTH="3" NOTNULL="true" DEFAULT="0" COMMENT="0=none, 1=low, 2=medium, 3=high, 4=critical"/>
+        <FIELD NAME="threats_found" TYPE="text" NOTNULL="false" COMMENT="JSON array of detected threats"/>
+        <FIELD NAME="scan_engines" TYPE="text" NOTNULL="false" COMMENT="JSON array of engines used and their results"/>
+        <FIELD NAME="quarantined" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" COMMENT="1 if file has been quarantined"/>
+        <FIELD NAME="scan_duration" TYPE="number" LENGTH="10" DECIMALS="4" NOTNULL="false" COMMENT="Scan duration in seconds"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timescanned" TYPE="int" LENGTH="10" NOTNULL="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="idx_contenthash" UNIQUE="false" FIELDS="contenthash"/>
+        <INDEX NAME="idx_status" UNIQUE="false" FIELDS="status"/>
+        <INDEX NAME="idx_userid" UNIQUE="false" FIELDS="userid"/>
+        <INDEX NAME="idx_threatlevel" UNIQUE="false" FIELDS="threatlevel"/>
+        <INDEX NAME="idx_timecreated" UNIQUE="false" FIELDS="timecreated"/>
+      </INDEXES>
+    </TABLE>
+
+    <TABLE NAME="local_fileanalyzer_quarantine" COMMENT="Quarantined malicious files">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="scanid" TYPE="int" LENGTH="10" NOTNULL="true" COMMENT="FK to local_fileanalyzer_scans"/>
+        <FIELD NAME="contenthash" TYPE="char" LENGTH="40" NOTNULL="true"/>
+        <FIELD NAME="original_component" TYPE="char" LENGTH="100" NOTNULL="false"/>
+        <FIELD NAME="original_filearea" TYPE="char" LENGTH="50" NOTNULL="false"/>
+        <FIELD NAME="original_itemid" TYPE="int" LENGTH="10" NOTNULL="false"/>
+        <FIELD NAME="original_contextid" TYPE="int" LENGTH="10" NOTNULL="false"/>
+        <FIELD NAME="quarantined_by" TYPE="int" LENGTH="10" NOTNULL="true"/>
+        <FIELD NAME="released_by" TYPE="int" LENGTH="10" NOTNULL="false"/>
+        <FIELD NAME="released" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timereleased" TYPE="int" LENGTH="10" NOTNULL="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="fk_scanid" TYPE="foreign" FIELDS="scanid" REFTABLE="local_fileanalyzer_scans" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="idx_contenthash" UNIQUE="false" FIELDS="contenthash"/>
+        <INDEX NAME="idx_released" UNIQUE="false" FIELDS="released"/>
+      </INDEXES>
+    </TABLE>
+
+    <TABLE NAME="local_fileanalyzer_signatures" COMMENT="Base de datos de firmas de malware conocidas">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="true" COMMENT="Nombre de la firma de malware"/>
+        <FIELD NAME="pattern" TYPE="text" NOTNULL="true" COMMENT="Patrón en hex o regex"/>
+        <FIELD NAME="pattern_type" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="hex" COMMENT="hex, regex, yara"/>
+        <FIELD NAME="category" TYPE="char" LENGTH="50" NOTNULL="true" DEFAULT="generic" COMMENT="trojan, worm, ransomware, webshell, backdoor, etc"/>
+        <FIELD NAME="severity" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="3"/>
+        <FIELD NAME="description" TYPE="text" NOTNULL="false"/>
+        <FIELD NAME="enabled" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="idx_category" UNIQUE="false" FIELDS="category"/>
+        <INDEX NAME="idx_enabled" UNIQUE="false" FIELDS="enabled"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>

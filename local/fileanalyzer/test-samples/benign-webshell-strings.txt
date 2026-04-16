@@ -1,0 +1,14 @@
+Este es un archivo de prueba SEGURO.
+It only contains suspicious-looking strings used to validate scanners.
+
+Keywords that may match signature rules:
+- c99shell
+- r57shell
+- wso shell
+- b374k
+
+Other strings that can look like a webshell indicator (still plain text here):
+passthru($_GET['cmd'])
+shell_exec($_POST['x'])
+assert($_REQUEST['a'])
+

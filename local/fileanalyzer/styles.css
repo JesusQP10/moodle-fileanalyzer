@@ -1,0 +1,275 @@
+/* ========== Dashboard / Interfaz de Usuario ========== */
+.fa-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+.fa-stat-card {
+    background: var(--bs-body-bg, #fff);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .5rem;
+    padding: 1.25rem;
+    text-align: center;
+}
+.fa-stat-card .fa-stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+.fa-stat-card .fa-stat-label {
+    font-size: .85rem;
+    color: var(--bs-secondary-color, #6c757d);
+    margin-top: .25rem;
+}
+.fa-stat-card.danger .fa-stat-value { color: #dc3545; }
+.fa-stat-card.warning .fa-stat-value { color: #fd7e14; }
+.fa-stat-card.success .fa-stat-value { color: #198754; }
+.fa-stat-card.info .fa-stat-value { color: #0d6efd; }
+
+.fa-threat-badge {
+    display: inline-block;
+    padding: .2em .6em;
+    border-radius: .25rem;
+    font-size: .8rem;
+    font-weight: 600;
+    color: #fff;
+}
+.fa-threat-badge.clean { background: #198754; }
+.fa-threat-badge.suspicious { background: #fd7e14; }
+.fa-threat-badge.malware { background: #dc3545; }
+.fa-threat-badge.error { background: #6c757d; }
+.fa-threat-badge.pending { background: #0d6efd; }
+
+.fa-level-badge {
+    display: inline-block;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 1.6rem;
+    font-size: .75rem;
+    font-weight: 700;
+    color: #fff;
+}
+.fa-level-0 { background: #198754; }
+.fa-level-1 { background: #20c997; }
+.fa-level-2 { background: #fd7e14; }
+.fa-level-3 { background: #dc3545; }
+.fa-level-4 { background: #7f1d1d; }
+
+.fa-engines-bar {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+.fa-engine-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    padding: .3rem .7rem;
+    border-radius: 1rem;
+    font-size: .8rem;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+}
+.fa-engine-pill .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+.fa-engine-pill .dot.active { background: #198754; }
+.fa-engine-pill .dot.inactive { background: #dc3545; }
+.fa-engines-label { line-height: 1.8rem; }
+
+.fa-section { margin-bottom: 2rem; }
+.fa-section h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding-bottom: .5rem;
+    border-bottom: 2px solid var(--bs-border-color, #dee2e6);
+}
+
+table.fa-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+table.fa-table th, table.fa-table td {
+    padding: .6rem .8rem;
+    border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+    font-size: .9rem;
+    vertical-align: middle;
+}
+table.fa-table th {
+    font-weight: 600;
+    background: var(--bs-tertiary-bg, #f8f9fa);
+}
+table.fa-table tbody tr:hover {
+    background: var(--bs-tertiary-bg, #f8f9fa);
+}
+
+.fa-nav {
+    display: flex;
+    gap: .5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+.fa-nav a {
+    padding: .4rem 1rem;
+    border-radius: .25rem;
+    text-decoration: none;
+    font-size: .9rem;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    color: var(--bs-body-color, #212529);
+}
+.fa-nav a:hover, .fa-nav a.active {
+    background: #0d6efd;
+    color: #fff;
+    border-color: #0d6efd;
+}
+
+.fa-category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: .75rem;
+}
+.fa-category-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .5rem .75rem;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .25rem;
+    font-size: .85rem;
+}
+.fa-category-item .count {
+    font-weight: 700;
+    color: #dc3545;
+}
+
+.fa-scans-more { margin-top: .75rem; }
+
+/* ========== Estilos de utilidad ========== */
+.fa-toolbar {
+    display: flex;
+    gap: .5rem;
+    margin-bottom: 1.5rem;
+}
+.fa-text-success { color: #198754; }
+.fa-text-danger { color: #dc3545; }
+.fa-text-small { font-size: .85rem; }
+.fa-row-disabled { opacity: .5; }
+.fa-empty-cell {
+    padding: 2rem;
+    text-align: center;
+    color: #6c757d;
+}
+
+/* Ajustes heredados para tablas . */
+table.fa-table.fa-table--legacy th { border-bottom: 2px solid #dee2e6; }
+table.fa-table.fa-table--legacy td { border-bottom: 1px solid #eee; }
+
+/* ========== Formulario de firmas  ========== */
+.fa-card {
+    background: var(--bs-body-bg, #fff);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .5rem;
+    padding: 1.25rem;
+    margin-bottom: 2rem;
+}
+.fa-card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+.fa-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .75rem;
+}
+.fa-col-span-2 { grid-column: span 2; }
+.fa-input {
+    width: 100%;
+    padding: .4rem;
+}
+.fa-input-mono { font-family: monospace; }
+.fa-btn-top { margin-top: .75rem; }
+
+/* ========== Página de detalle  ========== */
+.fa-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+@media (max-width: 768px) { .fa-detail-grid { grid-template-columns: 1fr; } }
+
+.fa-detail-card {
+    background: var(--bs-body-bg, #fff);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .5rem;
+    padding: 1.25rem;
+}
+.fa-detail-card--spaced { margin-bottom: 1.5rem; }
+
+.fa-detail-card h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding-bottom: .4rem;
+    border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+}
+.fa-detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: .3rem 0;
+    font-size: .9rem;
+}
+.fa-detail-row .label { color: var(--bs-secondary-color, #6c757d); }
+.fa-detail-row .value { font-weight: 500; text-align: right; max-width: 60%; word-break: break-all; }
+
+.fa-engine-result {
+    background: var(--bs-body-bg, #fff);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .5rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+.fa-engine-result h5 {
+    font-size: .95rem;
+    font-weight: 600;
+    margin-bottom: .75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.fa-engine-meta {
+    font-size: .8rem;
+    color: var(--bs-secondary-color, #6c757d);
+}
+.fa-engine-meta dt { float: left; clear: left; width: 140px; font-weight: 500; }
+.fa-engine-meta dd { margin-left: 150px; margin-bottom: .25rem; }
+
+.fa-threat-item {
+    background: #fff5f5;
+    border-left: 3px solid #dc3545;
+    padding: .6rem .8rem;
+    margin-bottom: .5rem;
+    border-radius: 0 .25rem .25rem 0;
+    font-size: .85rem;
+}
+.fa-threat-item .threat-name { font-weight: 600; }
+.fa-threat-item .threat-cat { color: #6c757d; font-size: .8rem; }
+
+.fa-actions {
+    display: flex;
+    gap: .5rem;
+    margin-bottom: 2rem;
+}
+.fa-section-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+.fa-engine-threats { margin-top: .5rem; }
